@@ -1,0 +1,8 @@
+15:48:31 **** Clean-only build of configuration Debug for project TP4_service_loop_system ****
+make clean 
+rm -rf ./_sds
+rm -rf package
+rm -f system.bif
+
+15:48:31 Build Finished (took 115ms)
+

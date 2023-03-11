@@ -1,0 +1,7 @@
+timestamp=[2023-03-10 15:45:20], mode=WORKBENCH_START, duration=0:00:04.895, duration_ms=4895, data={}
+timestamp=[2023-03-10 15:45:20], mode=WORKBENCH_UI_INIT, duration=0:00:00.388, duration_ms=388, data={editors_count=0, platform_editors_count=0, projects_count=0, platform_projects_count=0, active_platform_editor=false, projects=}
+timestamp=[2023-03-10 15:45:21], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.204, duration_ms=204, data={}
+timestamp=[2023-03-10 15:48:30], mode=BUILD, duration=0:00:00.452, duration_ms=452, data={name=TP4_service_loop, configuration=Debug, clean_build=true}
+timestamp=[2023-03-10 15:48:31], mode=BUILD, duration=0:00:00.124, duration_ms=124, data={name=TP4_service_loop_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-10 15:48:34], mode=PLATFORM_GENERATION, duration=0:00:03.541, duration_ms=3541, data={name=platform2}
+timestamp=[2023-03-10 15:48:52], mode=PLATFORM_GENERATION, duration=0:00:17.274, duration_ms=17274, data={name=platform2}

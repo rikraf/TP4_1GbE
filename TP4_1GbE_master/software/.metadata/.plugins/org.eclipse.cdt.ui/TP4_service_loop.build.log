@@ -1,0 +1,7 @@
+15:48:30 **** Clean-only build of configuration Debug for project TP4_service_loop ****
+make clean 
+rm -rf  ./src/TP4_main.o ./src/i2c_access.o ./src/iic_phyreset.o ./src/platform.o ./src/platform_mb.o  ./src/TP4_main.d ./src/i2c_access.d ./src/iic_phyreset.d ./src/platform.d ./src/platform_mb.d  TP4_service_loop.elf.size  TP4_service_loop.elf
+' '
+
+15:48:30 Build Finished (took 430ms)
+
