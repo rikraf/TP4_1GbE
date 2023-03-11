@@ -1,0 +1,2727 @@
+ **********UDP to VCU128 Test ***************
+Arguments count: 1
+Thread should stop
+Opening socket
+Listening to socket
+Write 4c06:10
+entering conf_tpix4.conf_timepix4
+Write 4c04:eaa
+Write cc04:1965
+Write ac04:955
+Center SLVS off
+Write ac05:0
+Write cc05:0
+Write 4c05:7
+    Setting PLLs
+Write c300:3d05fc1
+Write 4300:3d05fc1
+Write a020:3b05fd1
+    Resetting periphery
+1
+Reading back c300
+
+>rawb'\x8800AA000100C3000003D05FC1\x00'
+>Reg c300:b'03D05FC1' b'00'
+
+0x3d05fc1
+Write c300:3d05fe1
+Write c300:3d05fc1
+1
+Reading back 4300
+
+>rawb'\x8800AA00010043000003D05FC1\x00'
+>Reg 4300:b'03D05FC1' b'00'
+
+0x3d05fc1
+Write 4300:3d05fe1
+Write 4300:3d05fc1
+1
+Reading back a020
+
+>rawb'\x8800AA000100A0200003B05FD1\x00'
+>Reg a020:b'03B05FD1' b'00'
+
+0x3b05fd1
+Write a020:3b05ff1
+Write a020:3b05fd1
+    clock_periphery
+Write c205:452
+Write 4205:452
+Write 8002:140
+Write 8070:ffff
+Write 8080:ffff
+Write 8071:ffff
+Write 8081:ffff
+Write 8072:ffff
+Write 8082:ffff
+Write 8073:ffff
+Write 8083:ffff
+Write 8074:ffff
+Write 8084:ffff
+Write 8075:ffff
+Write 8085:ffff
+Write 8076:ffff
+Write 8086:ffff
+Write 8077:ffff
+Write 8087:ffff
+Write 8078:ffff
+Write 8088:ffff
+Write 8079:ffff
+Write 8089:ffff
+Write 807a:ffff
+Write 808a:ffff
+Write 807b:ffff
+Write 808b:ffff
+Write 807c:ffff
+Write 808c:ffff
+Write 807d:ffff
+Write 808d:ffff
+Write 8062:2
+Write 8054:b
+Write 8003:200
+Write 8003:0
+    clock datapath_freq
+1
+Reading back c205
+
+>rawb'\x8800AA000100C2050004528000\x00'
+>Reg c205:b'0452' b'00'
+
+1
+Reading back c207
+
+>rawb'\x8800AA000100C2070000010101\x00'
+>Reg c207:b'00010101' b'00'
+
+#############################################
+TOP DATAPATH CLK FREQ 160MHz GWT CLK FREQ 160MHz
+Write c202:3e80
+1
+Reading back 4205
+
+>rawb'\x8800AA00010042050004528000\x00'
+>Reg 4205:b'0452' b'00'
+
+1
+Reading back 4207
+
+>rawb'\x8800AA00010042070000010101\x00'
+>Reg 4207:b'00010101' b'00'
+
+#############################################
+BOT DATAPATH CLK FREQ 160MHz GWT CLK FREQ 160MHz
+Write 4202:3e80
+    starting to set DACs
+###############Setting default values to all Master DACs###############
+Write a007:50
+Write a004:32
+Write a005:a
+Write a001:2d
+Write a006:28
+Write a002:32
+Write a003:32
+Write a000:80
+Write a009:aa
+Write a011:a
+Write a00b:55
+Write a013:4
+Write a00d:1
+Write a015:4
+Write a008:41
+Write a010:5
+Write a00a:0
+Write a012:2
+Write a00c:2000
+Write a014:5
+Write a00e:200
+Write a016:5
+Write a009:aa
+Write a011:a
+Write a00b:55
+Write a013:4
+Write a00d:1
+Write a015:4
+Write a008:41
+Write a010:5
+Write a00a:0
+Write a012:2
+Write a00c:2000
+Write a014:5
+Write a00e:200
+Write a016:5
+Write a01b:15
+Write a030:10
+Write a031:8000
+1
+Reading back a031
+
+>rawb'\x8800AA000100A0310080008000\x00'
+>Reg a031:b'8000' b'00'
+
+###############Reading all Master DACs###############
+Write a01a:21800000
+1
+Reading back a007
+
+>rawb'\x8800AA000100A0070000508000\x00'
+>Reg a007:b'0050' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000DB708A0\x00'
+>Reg a034:b'0DB708A0' b'00'
+
+VBiasPreamp	80	0.857
+Write a01a:21c00000
+1
+Reading back a004
+
+>rawb'\x8800AA000100A0040000328000\x00'
+>Reg a004:b'0032' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000EC747AA\x00'
+>Reg a034:b'0EC747AA' b'00'
+
+VbiasDiscTailNMOS	50	0.877
+Write a01a:22000000
+1
+Reading back a005
+
+>rawb'\x8800AA000100A00500000A8000\x00'
+>Reg a005:b'000A' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400146CBC2C\x00'
+>Reg a034:b'146CBC2C' b'00'
+
+VBiasIkrum	10	0.983
+Write a01a:22400000
+1
+Reading back a001
+
+>rawb'\x8800AA000100A00100002D8000\x00'
+>Reg a001:b'002D' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001193ECCE\x00'
+>Reg a034:b'1193ECCE' b'00'
+
+VBiasDAC	45	0.930
+Write a01a:22800000
+1
+Reading back a006
+
+>rawb'\x8800AA000100A0060000288000\x00'
+>Reg a006:b'0028' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000F34ECEC\x00'
+>Reg a034:b'0F34ECEC' b'00'
+
+VBiasLevelShift	40	0.885
+Write a01a:22c00000
+1
+Reading back a002
+
+>rawb'\x8800AA000100A0020000328000\x00'
+>Reg a002:b'0032' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400EDA59EF4\x00'
+>Reg a034:b'EDA59EF4' b'00'
+
+VbiasDiscPMOS	50	5.056
+Write a01a:23000000
+1
+Reading back a003
+
+>rawb'\x8800AA000100A0030000328000\x00'
+>Reg a003:b'0032' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400EDA16280\x00'
+>Reg a034:b'EDA16280' b'00'
+
+VbiasDiscTRAFF	50	5.055
+Write a01a:23400000
+1
+Reading back a000
+
+>rawb'\x8800AA000100A0000000808000\x00'
+>Reg a000:b'0080' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000E3FD9E4\x00'
+>Reg a034:b'0E3FD9E4' b'00'
+
+VbiasADC	128	0.867
+Write a01a:23800000
+1
+Reading back a009
+
+>rawb'\x8800AA000100A0090000AA8000\x00'
+>Reg a009:b'00AA' b'00'
+
+1
+Reading back a011
+
+>rawb'\x8800AA000100A01100000A8000\x00'
+>Reg a011:b'000A' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400064EA484\x00'
+>Reg a034:b'064EA484' b'00'
+
+VcascPreamp_BOT	170	5	0.718
+Write a01a:23c00000
+1
+Reading back a00b
+
+>rawb'\x8800AA000100A00B0000558000\x00'
+>Reg a00b:b'0055' b'00'
+
+1
+Reading back a013
+
+>rawb'\x8800AA000100A0130000048000\x00'
+>Reg a013:b'0004' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000013B1D6\x00'
+>Reg a034:b'0013B1D6' b'00'
+
+VFBK_BOT	170	2	0.601
+Write a01a:24000000
+1
+Reading back a00d
+
+>rawb'\x8800AA000100A00D0000018000\x00'
+>Reg a00d:b'0001' b'00'
+
+1
+Reading back a015
+
+>rawb'\x8800AA000100A0150000048000\x00'
+>Reg a015:b'0004' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F5D011DE\x00'
+>Reg a034:b'F5D011DE' b'00'
+
+VTP_Coarse_BOT	128	2	5.209
+Write a01a:24400000
+1
+Reading back a008
+
+>rawb'\x8800AA000100A0080000418000\x00'
+>Reg a008:b'0041' b'00'
+
+1
+Reading back a010
+
+>rawb'\x8800AA000100A0100000058000\x00'
+>Reg a010:b'0005' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400FC4B5F5C\x00'
+>Reg a034:b'FC4B5F5C' b'00'
+
+VcascDisc_BOT	130	5	5.330
+Write a01a:24800000
+1
+Reading back a00a
+
+>rawb'\x8800AA000100A00A0000008000\x00'
+>Reg a00a:b'0000' b'00'
+
+1
+Reading back a012
+
+>rawb'\x8800AA000100A0120000028000\x00'
+>Reg a012:b'0002' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400E000C000\x00'
+>Reg a034:b'E000C000' b'00'
+
+VcontrolVCO_BOT	0	2	4.800
+Write a01a:24c00000
+1
+Reading back a00c
+
+>rawb'\x8800AA000100A00C0020008000\x00'
+>Reg a00c:b'2000' b'00'
+
+1
+Reading back a014
+
+>rawb'\x8800AA000100A0140000058000\x00'
+>Reg a014:b'0005' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400FCE8DB1E\x00'
+>Reg a034:b'FCE8DB1E' b'00'
+
+Vthreshold_BOT	8192	5	5.342
+Write a01a:25000000
+1
+Reading back a00e
+
+>rawb'\x8800AA000100A00E0002008000\x00'
+>Reg a00e:b'0200' b'00'
+
+1
+Reading back a016
+
+>rawb'\x8800AA000100A0160000058000\x00'
+>Reg a016:b'0005' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400EAEDF5A2\x00'
+>Reg a034:b'EAEDF5A2' b'00'
+
+VTP_Fine_BOT	512	5	5.005
+Write a01a:25400000
+1
+Reading back a009
+
+>rawb'\x8800AA000100A0090000AA8000\x00'
+>Reg a009:b'00AA' b'00'
+
+1
+Reading back a011
+
+>rawb'\x8800AA000100A01100000A8000\x00'
+>Reg a011:b'000A' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000662674E\x00'
+>Reg a034:b'0662674E' b'00'
+
+VcascPreamp_TOP	170	5	0.720
+Write a01a:25800000
+1
+Reading back a00b
+
+>rawb'\x8800AA000100A00B0000558000\x00'
+>Reg a00b:b'0055' b'00'
+
+1
+Reading back a013
+
+>rawb'\x8800AA000100A0130000048000\x00'
+>Reg a013:b'0004' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340000194E9C\x00'
+>Reg a034:b'00194E9C' b'00'
+
+VFBK_TOP	170	2	0.602
+Write a01a:25c00000
+1
+Reading back a00d
+
+>rawb'\x8800AA000100A00D0000018000\x00'
+>Reg a00d:b'0001' b'00'
+
+1
+Reading back a015
+
+>rawb'\x8800AA000100A0150000048000\x00'
+>Reg a015:b'0004' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F5CC5660\x00'
+>Reg a034:b'F5CC5660' b'00'
+
+VTP_Coarse_TOP	128	2	5.209
+Write a01a:26000000
+1
+Reading back a008
+
+>rawb'\x8800AA000100A0080000418000\x00'
+>Reg a008:b'0041' b'00'
+
+1
+Reading back a010
+
+>rawb'\x8800AA000100A0100000058000\x00'
+>Reg a010:b'0005' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400FC4D75F8\x00'
+>Reg a034:b'FC4D75F8' b'00'
+
+VcascDisc_TOP	130	5	5.331
+Write a01a:26400000
+1
+Reading back a00a
+
+>rawb'\x8800AA000100A00A0000008000\x00'
+>Reg a00a:b'0000' b'00'
+
+1
+Reading back a012
+
+>rawb'\x8800AA000100A0120000028000\x00'
+>Reg a012:b'0002' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+VcontrolVCO_TOP	0	2	4.800
+Write a01a:26800000
+1
+Reading back a00c
+
+>rawb'\x8800AA000100A00C0020008000\x00'
+>Reg a00c:b'2000' b'00'
+
+1
+Reading back a014
+
+>rawb'\x8800AA000100A0140000058000\x00'
+>Reg a014:b'0005' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400FCE29C24\x00'
+>Reg a034:b'FCE29C24' b'00'
+
+Vthreshold_TOP	8192	5	5.341
+Write a01a:25000000
+1
+Reading back a00e
+
+>rawb'\x8800AA000100A00E0002008000\x00'
+>Reg a00e:b'0200' b'00'
+
+1
+Reading back a016
+
+>rawb'\x8800AA000100A0160000058000\x00'
+>Reg a016:b'0005' b'00'
+
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400EAED3A4E\x00'
+>Reg a034:b'EAED3A4E' b'00'
+
+VTP_Fine_TOP	512	5	5.005
+#############################################
+Write a01a:27000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F493CBC6\x00'
+>Reg a034:b'F493CBC6' b'00'
+
+Write a01a:28000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009D1B034\x00'
+>Reg a034:b'09D1B034' b'00'
+
+    1c	5.186	    20	0.784	-13.205
+Write a01a:27400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F490701E\x00'
+>Reg a034:b'F490701E' b'00'
+
+Write a01a:28400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009CD50CA\x00'
+>Reg a034:b'09CD50CA' b'00'
+
+    1d	5.185	    21	0.784	-13.205
+Write a01a:27800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F48FF808\x00'
+>Reg a034:b'F48FF808' b'00'
+
+Write a01a:28800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009CB380C\x00'
+>Reg a034:b'09CB380C' b'00'
+
+    1e	5.185	    22	0.784	-13.205
+Write a01a:27c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F493C1F6\x00'
+>Reg a034:b'F493C1F6' b'00'
+
+Write a01a:28c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009D25830\x00'
+>Reg a034:b'09D25830' b'00'
+
+    1f	5.186	    23	0.784	-13.205
+Write a01a:29000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4C5840C\x00'
+>Reg a034:b'F4C5840C' b'00'
+
+Write a01a:2a000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A1323AC\x00'
+>Reg a034:b'0A1323AC' b'00'
+
+    24	5.189	    28	0.789	-13.201
+Write a01a:29400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4C06474\x00'
+>Reg a034:b'F4C06474' b'00'
+
+Write a01a:2a400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A13D4E6\x00'
+>Reg a034:b'0A13D4E6' b'00'
+
+    25	5.189	    29	0.789	-13.200
+Write a01a:29800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4C83FB8\x00'
+>Reg a034:b'F4C83FB8' b'00'
+
+Write a01a:2a800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A1A764E\x00'
+>Reg a034:b'0A1A764E' b'00'
+
+    26	5.190	    2a	0.789	-13.200
+Write a01a:29c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4C0C9F6\x00'
+>Reg a034:b'F4C0C9F6' b'00'
+
+Write a01a:2ac00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A121CC8\x00'
+>Reg a034:b'0A121CC8' b'00'
+
+    27	5.189	    2b	0.789	-13.200
+X[mm]     	0.27	8.30	16.33	24.36
+VDDA-GNDA[V] 	-13.205	-13.205	-13.205	-13.205
+VDD-GND  [V] 	-13.201	-13.200	-13.200	-13.200
+#############################################
+#############################################
+Write a01a:27000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F49467B6\x00'
+>Reg a034:b'F49467B6' b'00'
+
+Write a01a:28000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009D224F0\x00'
+>Reg a034:b'09D224F0' b'00'
+
+    1c	5.186	    20	0.784	-13.205
+Write a01a:27400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F49118DE\x00'
+>Reg a034:b'F49118DE' b'00'
+
+Write a01a:28400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009CE9446\x00'
+>Reg a034:b'09CE9446' b'00'
+
+    1d	5.185	    21	0.784	-13.205
+Write a01a:27800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F490B9D6\x00'
+>Reg a034:b'F490B9D6' b'00'
+
+Write a01a:28800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009CA6CF8\x00'
+>Reg a034:b'09CA6CF8' b'00'
+
+    1e	5.185	    22	0.784	-13.206
+Write a01a:27c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4952384\x00'
+>Reg a034:b'F4952384' b'00'
+
+Write a01a:28c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009D22A3C\x00'
+>Reg a034:b'09D22A3C' b'00'
+
+    1f	5.186	    23	0.784	-13.205
+Write a01a:29000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4C60036\x00'
+>Reg a034:b'F4C60036' b'00'
+
+Write a01a:2a000000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A137696\x00'
+>Reg a034:b'0A137696' b'00'
+
+    24	5.189	    28	0.789	-13.201
+Write a01a:29400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4BFD7C8\x00'
+>Reg a034:b'F4BFD7C8' b'00'
+
+Write a01a:2a400000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A140590\x00'
+>Reg a034:b'0A140590' b'00'
+
+    25	5.189	    29	0.789	-13.200
+Write a01a:29800000
+resending
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4CBE2F0\x00'
+>Reg a034:b'F4CBE2F0' b'00'
+
+Write a01a:2a800000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A1F7BC6\x00'
+>Reg a034:b'0A1F7BC6' b'00'
+
+    26	5.190	    2a	0.790	-13.200
+Write a01a:29c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F4C39700\x00'
+>Reg a034:b'F4C39700' b'00'
+
+Write a01a:2ac00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000A159F8C\x00'
+>Reg a034:b'0A159F8C' b'00'
+
+    27	5.189	    2b	0.789	-13.200
+X[mm]     	0.27	8.30	16.33	24.36
+VDDA-GNDA[V] 	-13.205	-13.205	-13.206	-13.205
+VDD-GND  [V] 	-13.201	-13.200	-13.200	-13.200
+#############################################
+Write c000:101
+Write c001:101
+Write c002:101
+Write c003:101
+Write 4000:101
+Write 4001:101
+Write 4002:101
+Write 4003:101
+Write c204:9
+Write 4204:9
+Write cb02:401
+Write 4b02:401
+Write cc01:22
+1
+Reading back cc01
+
+>rawb'\x8800AA000100CC010000228000\x00'
+>Reg cc01:b'0022' b'00'
+
+Write cc01:2
+Write cc01:22
+1
+Reading back c209
+
+>rawb'\x8800AA000100C2090007F80420\x00'
+>Reg c209:b'07F80420' b'00'
+
+Write c209:420
+Write c209:80420
+Write c207:101
+Write c207:10101
+1
+Reading back cc01
+
+>rawb'\x8800AA000100CC010000228000\x00'
+>Reg cc01:b'0022' b'00'
+
+Write cc01:2
+Write cc01:22
+1
+Reading back c209
+
+>rawb'\x8800AA000100C2090000080420\x00'
+>Reg c209:b'00080420' b'00'
+
+Write c209:420
+Write c209:80420
+1
+Reading back c208
+
+>rawb'\x8800AA000100C2080075001300\x00'
+>Reg c208:b'75001300' b'00'
+
+Write c208:750013ff
+Write c208:750013fe
+1
+Reading back c209
+
+>rawb'\x8800AA000100C2090000080420\x00'
+>Reg c209:b'00080420' b'00'
+
+Write c209:ffc20
+Write c209:ff420
+#############################################
+LINKS TOP 0b1 STARTED @1280 Mbps
+#############################################
+Write 4c01:22
+1
+Reading back 4c01
+
+>rawb'\x8800AA0001004C010000228000\x00'
+>Reg 4c01:b'0022' b'00'
+
+Write 4c01:2
+Write 4c01:22
+1
+Reading back 4209
+
+>rawb'\x8800AA00010042090007F80420\x00'
+>Reg 4209:b'07F80420' b'00'
+
+Write 4209:7f80420
+Write 4209:7f80420
+Write 4207:101
+Write 4207:10101
+1
+Reading back 4c01
+
+>rawb'\x8800AA0001004C010000228000\x00'
+>Reg 4c01:b'0022' b'00'
+
+Write 4c01:2
+Write 4c01:22
+1
+Reading back 4209
+
+>rawb'\x8800AA00010042090007F80420\x00'
+>Reg 4209:b'07F80420' b'00'
+
+Write 4209:7f80420
+Write 4209:7f80420
+1
+Reading back 4208
+
+>rawb'\x8800AA00010042080075001300\x00'
+>Reg 4208:b'75001300' b'00'
+
+Write 4208:750013ff
+Write 4208:750013fe
+1
+Reading back 4209
+
+>rawb'\x8800AA00010042090007F80420\x00'
+>Reg 4209:b'07F80420' b'00'
+
+Write 4209:7fffc20
+Write 4209:7fff420
+#############################################
+LINKS BOT 0b1 STARTED @1280 Mbps
+#############################################
+Write 8061:2c
+Write c206:2c
+Write 4206:2c
+Write 8060:200
+1
+Reading back 8000
+
+>rawb'\x8800AA00010080000008008000\x00'
+>Reg 8000:b'0800' b'00'
+
+Write 8000:c00
+Write 8051:6
+Write cc02:2d7
+Write 4c02:6d7
+Write 8030:0
+Write 8040:0
+Write 8031:0
+Write 8041:0
+Write 8032:0
+Write 8042:0
+Write 8033:0
+Write 8043:0
+Write 8034:0
+Write 8044:0
+Write 8035:0
+Write 8045:0
+Write 8036:0
+Write 8046:0
+Write 8037:0
+Write 8047:0
+Write 8038:0
+Write 8048:0
+Write 8039:0
+Write 8049:0
+Write 803a:0
+Write 804a:0
+Write 803b:0
+Write 804b:0
+Write 803c:0
+Write 804c:0
+Write 803d:0
+Write 804d:0
+Write 8001:1
+Write 8051:a
+Write 8057:1
+Write 8058:190
+Write 8059:320
+Write 8050:4ff
+Write c204:209
+Write 4204:209
+Write cd00:0
+Write 4d00:0
+Write cd01:0
+Write 4d01:0
+Write cd02:0
+Write 4d02:0
+Write cd03:0
+Write 4d03:0
+Write cd04:0
+Write 4d04:0
+Write cd05:0
+Write 4d05:0
+Write cd06:0
+Write 4d06:0
+Write cd07:0
+Write 4d07:0
+Write cd08:0
+Write 4d08:0
+Write cd09:0
+Write 4d09:0
+Write cd0a:0
+Write 4d0a:0
+Write cd0b:0
+Write 4d0b:0
+Write cd0c:0
+Write 4d0c:0
+Write cd0d:0
+Write 4d0d:0
+Write cd20:1
+1
+Reading back cd21
+
+>rawb'\x8800AA000100CD210000000000\x00'
+>Reg cd21:b'00000000' b'00'
+
+#############################################
+TOP ID:00000000 -> W0_noFused0
+#############################################
+Write 4d20:1
+1
+Reading back 4d21
+
+>rawb'\x8800AA0001004D210000000000\x00'
+>Reg 4d21:b'00000000' b'00'
+
+#############################################
+BOT ID:00000000 -> W0_noFused0
+#############################################
+Shutter ON  time: 15 1220 0.9994240000000001
+Write 8055:7cc4
+Shutter OFF time: 5 1250 0.001
+Write 8056:2ce2
+Write a01b:78
+Write 8000:88c
+Linearizing VFBK_BOT DAC
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1000  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400E000C000\x00'
+>Reg a034:b'E000C000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1008  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1010  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1019  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1021  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1029  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1031  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:103a  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1042  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:104a  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1052  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:105a  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1063  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:106b  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1073  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:107b  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1084  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:108c  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:1094  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:109c  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10a5  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10ad  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10b5  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10bd  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10c5  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10ce  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10d6  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10de  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10e6  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10ef  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10f7  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 15, 0), 40971, 'VFBK_BOT', 8, 170, 1, 1, 40979, 2]
+val:10ff  OSR:1
+Write a013:4
+Write numpy value a00b:
+Write a01a:23c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[-5.05275242e-08  4.79986225e+00]
+Linearizing Vthreshold_BOT DAC
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1000  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400DFFFC000\x00'
+>Reg a034:b'DFFFC000' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1021  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000B91820E\x00'
+>Reg a034:b'0B91820E' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1042  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400EE8ECDA2\x00'
+>Reg a034:b'EE8ECDA2' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1063  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340019E92874\x00'
+>Reg a034:b'19E92874' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1084  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400E4546F60\x00'
+>Reg a034:b'E4546F60' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:10a5  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400100E8A74\x00'
+>Reg a034:b'100E8A74' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:10c6  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F3295A22\x00'
+>Reg a034:b'F3295A22' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:10e7  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001E13AC1A\x00'
+>Reg a034:b'1E13AC1A' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1108  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400E8E2E282\x00'
+>Reg a034:b'E8E2E282' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1129  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400148B0D1E\x00'
+>Reg a034:b'148B0D1E' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:114a  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F7BDACEA\x00'
+>Reg a034:b'F7BDACEA' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:116b  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F3259C2\x00'
+>Reg a034:b'1F3259C2' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:118c  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400ED6A3E8A\x00'
+>Reg a034:b'ED6A3E8A' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:11ad  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340018F49092\x00'
+>Reg a034:b'18F49092' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:11ce  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400FC81F0F2\x00'
+>Reg a034:b'FC81F0F2' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:11ef  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F3327C8\x00'
+>Reg a034:b'1F3327C8' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1210  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F2053D0E\x00'
+>Reg a034:b'F2053D0E' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1231  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001D3FC6D0\x00'
+>Reg a034:b'1D3FC6D0' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1252  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400023512AA\x00'
+>Reg a034:b'023512AA' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1273  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F3450CC\x00'
+>Reg a034:b'1F3450CC' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1294  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400F692EE3E\x00'
+>Reg a034:b'F692EE3E' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:12b5  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F32BFA8\x00'
+>Reg a034:b'1F32BFA8' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:12d6  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340005B8FD2A\x00'
+>Reg a034:b'05B8FD2A' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:12f7  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F33D376\x00'
+>Reg a034:b'1F33D376' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1318  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A03400FB3A2FCA\x00'
+>Reg a034:b'FB3A2FCA' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:1339  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F332D18\x00'
+>Reg a034:b'1F332D18' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:135a  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340009EEE404\x00'
+>Reg a034:b'09EEE404' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:137b  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F3436DC\x00'
+>Reg a034:b'1F3436DC' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:139c  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A0340000D54154\x00'
+>Reg a034:b'00D54154' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:13bd  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F32E96E\x00'
+>Reg a034:b'1F32E96E' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:13de  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034000E6B848C\x00'
+>Reg a034:b'0E6B848C' b'00'
+
+[1, (2, 0, 19, 0), 40972, 'Vthreshold_BOT', 10, 8192, 0, 0, 40980, 5]
+val:13ff  OSR:1
+Write a014:5
+Write numpy value a00c:
+Write a01a:24c00000
+Write a033:1
+1
+Reading back a034
+
+>rawb'\x8800AA000100A034001F3439CE\x00'
+>Reg a034:b'1F3439CE' b'00'
+
+[-2.36674005e-03  3.63672588e+00]
+THRESHOLD_TARGET: 800.0e- (27.60mV)	
+THRESHOLD_MEASURED: 0.0mV	FBK 81141166	THR 1548
+Setting PixelConfig
+Write numpy value e000:
+Write numpy value e001:
+Write numpy value e002:
+Write numpy value e003:
+Write numpy value e004:
+Write numpy value e005:
+Write numpy value e006:
+Write numpy value e007:
+Write numpy value e008:
+Write numpy value e009:
+Write numpy value e00a:
+Write numpy value e00b:
+Write numpy value e00c:
+Write numpy value e00d:
+Write numpy value e00e:
+Write numpy value e00f:
+Write numpy value e010:
+Write numpy value e011:
+Write numpy value e012:
+Write numpy value e013:
+Write numpy value e014:
+Write numpy value e015:
+Write numpy value e016:
+Write numpy value e017:
+Write numpy value e018:
+Write numpy value e019:
+Write numpy value e01a:
+resending
+Write numpy value e01b:
+Write numpy value e01c:
+Write numpy value e01d:
+Write numpy value e01e:
+Write numpy value e01f:
+Write numpy value e020:
+Write numpy value e021:
+Write numpy value e022:
+Write numpy value e023:
+Write numpy value e024:
+Write numpy value e025:
+Write numpy value e026:
+Write numpy value e027:
+Write numpy value e028:
+Write numpy value e029:
+Write numpy value e02a:
+Write numpy value e02b:
+Write numpy value e02c:
+Write numpy value e02d:
+Write numpy value e02e:
+Write numpy value e02f:
+Write numpy value e030:
+Write numpy value e031:
+Write numpy value e032:
+Write numpy value e033:
+Write numpy value e034:
+Write numpy value e035:
+Write numpy value e036:
+Write numpy value e037:
+Write numpy value e038:
+Write numpy value e039:
+Write numpy value e03a:
+Write numpy value e03b:
+Write numpy value e03c:
+Write numpy value e03d:
+Write numpy value e03e:
+Write numpy value e03f:
+Write numpy value e040:
+Write numpy value e041:
+Write numpy value e042:
+Write numpy value e043:
+Write numpy value e044:
+Write numpy value e045:
+Write numpy value e046:
+Write numpy value e047:
+Write numpy value e048:
+Write numpy value e049:
+Write numpy value e04a:
+Write numpy value e04b:
+Write numpy value e04c:
+Write numpy value e04d:
+Write numpy value e04e:
+Write numpy value e04f:
+Write numpy value e050:
+Write numpy value e051:
+Write numpy value e052:
+Write numpy value e053:
+Write numpy value e054:
+Write numpy value e055:
+Write numpy value e056:
+Write numpy value e057:
+Write numpy value e058:
+Write numpy value e059:
+Write numpy value e05a:
+Write numpy value e05b:
+Write numpy value e05c:
+Write numpy value e05d:
+Write numpy value e05e:
+Write numpy value e05f:
+Write numpy value e060:
+Write numpy value e061:
+Write numpy value e062:
+Write numpy value e063:
+Write numpy value e064:
+Write numpy value e065:
+Write numpy value e066:
+Write numpy value e067:
+Write numpy value e068:
+Write numpy value e069:
+Write numpy value e06a:
+Write numpy value e06b:
+Write numpy value e06c:
+Write numpy value e06d:
+Write numpy value e06e:
+Write numpy value e06f:
+Write numpy value e070:
+Write numpy value e071:
+Write numpy value e072:
+Write numpy value e073:
+Write numpy value e074:
+Write numpy value e075:
+Write numpy value e076:
+Write numpy value e077:
+Write numpy value e078:
+Write numpy value e079:
+Write numpy value e07a:
+Write numpy value e07b:
+Write numpy value e07c:
+Write numpy value e07d:
+Write numpy value e07e:
+Write numpy value e07f:
+Write numpy value e080:
+Write numpy value e081:
+Write numpy value e082:
+Write numpy value e083:
+Write numpy value e084:
+Write numpy value e085:
+Write numpy value e086:
+Write numpy value e087:
+Write numpy value e088:
+Write numpy value e089:
+Write numpy value e08a:
+Write numpy value e08b:
+Write numpy value e08c:
+Write numpy value e08d:
+Write numpy value e08e:
+Write numpy value e08f:
+Write numpy value e090:
+Write numpy value e091:
+Write numpy value e092:
+Write numpy value e093:
+Write numpy value e094:
+Write numpy value e095:
+Write numpy value e096:
+Write numpy value e097:
+Write numpy value e098:
+Write numpy value e099:
+Write numpy value e09a:
+Write numpy value e09b:
+Write numpy value e09c:
+Write numpy value e09d:
+Write numpy value e09e:
+Write numpy value e09f:
+Write numpy value e0a0:
+Write numpy value e0a1:
+Write numpy value e0a2:
+Write numpy value e0a3:
+Write numpy value e0a4:
+Write numpy value e0a5:
+Write numpy value e0a6:
+Write numpy value e0a7:
+Write numpy value e0a8:
+Write numpy value e0a9:
+Write numpy value e0aa:
+Write numpy value e0ab:
+Write numpy value e0ac:
+Write numpy value e0ad:
+Write numpy value e0ae:
+Write numpy value e0af:
+Write numpy value e0b0:
+Write numpy value e0b1:
+Write numpy value e0b2:
+Write numpy value e0b3:
+Write numpy value e0b4:
+Write numpy value e0b5:
+Write numpy value e0b6:
+Write numpy value e0b7:
+Write numpy value e0b8:
+Write numpy value e0b9:
+Write numpy value e0ba:
+Write numpy value e0bb:
+Write numpy value e0bc:
+Write numpy value e0bd:
+Write numpy value e0be:
+Write numpy value e0bf:
+Write numpy value e0c0:
+Write numpy value e0c1:
+Write numpy value e0c2:
+Write numpy value e0c3:
+Write numpy value e0c4:
+Write numpy value e0c5:
+Write numpy value e0c6:
+Write numpy value e0c7:
+Write numpy value e0c8:
+Write numpy value e0c9:
+Write numpy value e0ca:
+Write numpy value e0cb:
+Write numpy value e0cc:
+Write numpy value e0cd:
+Write numpy value e0ce:
+Write numpy value e0cf:
+Write numpy value e0d0:
+Write numpy value e0d1:
+Write numpy value e0d2:
+Write numpy value e0d3:
+Write numpy value e0d4:
+Write numpy value e0d5:
+Write numpy value e0d6:
+Write numpy value e0d7:
+Write numpy value e0d8:
+Write numpy value e0d9:
+Write numpy value e0da:
+Write numpy value e0db:
+Write numpy value e0dc:
+Write numpy value e0dd:
+Write numpy value e0de:
+Write numpy value e0df:
+Write numpy value 6000:
+Write numpy value 6001:
+Write numpy value 6002:
+Write numpy value 6003:
+Write numpy value 6004:
+Write numpy value 6005:
+Write numpy value 6006:
+Write numpy value 6007:
+Write numpy value 6008:
+Write numpy value 6009:
+Write numpy value 600a:
+Write numpy value 600b:
+Write numpy value 600c:
+Write numpy value 600d:
+Write numpy value 600e:
+Write numpy value 600f:
+Write numpy value 6010:
+Write numpy value 6011:
+Write numpy value 6012:
+Write numpy value 6013:
+Write numpy value 6014:
+Write numpy value 6015:
+Write numpy value 6016:
+Write numpy value 6017:
+Write numpy value 6018:
+Write numpy value 6019:
+Write numpy value 601a:
+Write numpy value 601b:
+Write numpy value 601c:
+Write numpy value 601d:
+Write numpy value 601e:
+Write numpy value 601f:
+Write numpy value 6020:
+Write numpy value 6021:
+Write numpy value 6022:
+Write numpy value 6023:
+Write numpy value 6024:
+Write numpy value 6025:
+Write numpy value 6026:
+Write numpy value 6027:
+Write numpy value 6028:
+Write numpy value 6029:
+Write numpy value 602a:
+Write numpy value 602b:
+Write numpy value 602c:
+Write numpy value 602d:
+Write numpy value 602e:
+Write numpy value 602f:
+Write numpy value 6030:
+Write numpy value 6031:
+Write numpy value 6032:
+Write numpy value 6033:
+Write numpy value 6034:
+Write numpy value 6035:
+Write numpy value 6036:
+Write numpy value 6037:
+Write numpy value 6038:
+Write numpy value 6039:
+Write numpy value 603a:
+Write numpy value 603b:
+Write numpy value 603c:
+Write numpy value 603d:
+Write numpy value 603e:
+Write numpy value 603f:
+resending
+Write numpy value 6040:
+Write numpy value 6041:
+Write numpy value 6042:
+Write numpy value 6043:
+Write numpy value 6044:
+Write numpy value 6045:
+Write numpy value 6046:
+Write numpy value 6047:
+Write numpy value 6048:
+Write numpy value 6049:
+Write numpy value 604a:
+Write numpy value 604b:
+Write numpy value 604c:
+Write numpy value 604d:
+Write numpy value 604e:
+Write numpy value 604f:
+Write numpy value 6050:
+Write numpy value 6051:
+Write numpy value 6052:
+Write numpy value 6053:
+Write numpy value 6054:
+Write numpy value 6055:
+Write numpy value 6056:
+Write numpy value 6057:
+Write numpy value 6058:
+Write numpy value 6059:
+Write numpy value 605a:
+Write numpy value 605b:
+Write numpy value 605c:
+Write numpy value 605d:
+Write numpy value 605e:
+Write numpy value 605f:
+Write numpy value 6060:
+Write numpy value 6061:
+Write numpy value 6062:
+Write numpy value 6063:
+Write numpy value 6064:
+Write numpy value 6065:
+Write numpy value 6066:
+Write numpy value 6067:
+Write numpy value 6068:
+Write numpy value 6069:
+Write numpy value 606a:
+Write numpy value 606b:
+Write numpy value 606c:
+Write numpy value 606d:
+Write numpy value 606e:
+Write numpy value 606f:
+Write numpy value 6070:
+Write numpy value 6071:
+Write numpy value 6072:
+Write numpy value 6073:
+Write numpy value 6074:
+Write numpy value 6075:
+Write numpy value 6076:
+Write numpy value 6077:
+Write numpy value 6078:
+Write numpy value 6079:
+Write numpy value 607a:
+Write numpy value 607b:
+Write numpy value 607c:
+Write numpy value 607d:
+Write numpy value 607e:
+Write numpy value 607f:
+Write numpy value 6080:
+Write numpy value 6081:
+Write numpy value 6082:
+Write numpy value 6083:
+Write numpy value 6084:
+Write numpy value 6085:
+Write numpy value 6086:
+Write numpy value 6087:
+Write numpy value 6088:
+Write numpy value 6089:
+Write numpy value 608a:
+Write numpy value 608b:
+Write numpy value 608c:
+Write numpy value 608d:
+Write numpy value 608e:
+Write numpy value 608f:
+Write numpy value 6090:
+Write numpy value 6091:
+Write numpy value 6092:
+Write numpy value 6093:
+Write numpy value 6094:
+Write numpy value 6095:
+Write numpy value 6096:
+Write numpy value 6097:
+Write numpy value 6098:
+Write numpy value 6099:
+Write numpy value 609a:
+Write numpy value 609b:
+Write numpy value 609c:
+Write numpy value 609d:
+Write numpy value 609e:
+Write numpy value 609f:
+Write numpy value 60a0:
+Write numpy value 60a1:
+Write numpy value 60a2:
+Write numpy value 60a3:
+Write numpy value 60a4:
+Write numpy value 60a5:
+Write numpy value 60a6:
+Write numpy value 60a7:
+Write numpy value 60a8:
+Write numpy value 60a9:
+Write numpy value 60aa:
+Write numpy value 60ab:
+Write numpy value 60ac:
+Write numpy value 60ad:
+Write numpy value 60ae:
+Write numpy value 60af:
+Write numpy value 60b0:
+Write numpy value 60b1:
+Write numpy value 60b2:
+Write numpy value 60b3:
+Write numpy value 60b4:
+Write numpy value 60b5:
+Write numpy value 60b6:
+Write numpy value 60b7:
+Write numpy value 60b8:
+Write numpy value 60b9:
+Write numpy value 60ba:
+Write numpy value 60bb:
+Write numpy value 60bc:
+Write numpy value 60bd:
+Write numpy value 60be:
+Write numpy value 60bf:
+Write numpy value 60c0:
+Write numpy value 60c1:
+Write numpy value 60c2:
+Write numpy value 60c3:
+Write numpy value 60c4:
+Write numpy value 60c5:
+Write numpy value 60c6:
+Write numpy value 60c7:
+Write numpy value 60c8:
+Write numpy value 60c9:
+Write numpy value 60ca:
+Write numpy value 60cb:
+Write numpy value 60cc:
+Write numpy value 60cd:
+Write numpy value 60ce:
+Write numpy value 60cf:
+Write numpy value 60d0:
+Write numpy value 60d1:
+Write numpy value 60d2:
+Write numpy value 60d3:
+Write numpy value 60d4:
+Write numpy value 60d5:
+Write numpy value 60d6:
+Write numpy value 60d7:
+Write numpy value 60d8:
+Write numpy value 60d9:
+Write numpy value 60da:
+Write numpy value 60db:
+Write numpy value 60dc:
+Write numpy value 60dd:
+Write numpy value 60de:
+Write numpy value 60df:
+Write 70ab:000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+Write 8051:9
+Write 8050:7ff
+Write 8057:ff
+Write 8058:800
+Write 8059:800
+Write 8030:ffff
+Write 8040:ffff
+Write 8031:ffff
+Write 8041:ffff
+Write 8032:ffff
+Write 8042:ffff
+Write 8033:ffff
+Write 8043:ffff
+Write 8034:ffff
+Write 8044:ffff
+Write 8035:ffff
+Write 8045:ffff
+Write 8036:ffff
+Write 8046:ffff
+Write 8037:ffff
+Write 8047:ffff
+Write 8038:ffff
+Write 8048:ffff
+Write 8039:ffff
+Write 8049:ffff
+Write 803a:ffff
+Write 804a:ffff
+Write 803b:ffff
+Write 804b:ffff
+Write 803c:ffff
+Write 804c:ffff
+Write 803d:ffff
+Write 804d:ffff
+Write 8051:5
+Write 4c02:2d6
+Write cc02:2d6
+>packet 1e000000018418010 
+>packet 1e000000018c18012 
+>packet 1e000000019418014 
+>packet 1e000000019c18016 
+>packet 1e00000001a418018 
+>packet 1e00000001ac1801a 
+>packet 1e00000001b41801c 
+>packet 149d38c697839dffc 
+>packet 1176f8c697fa93ffc 
+>packet 1e00000001bc1801e 
+>packet 1e00000001c418020 
+>packet 149d398697839dffc 
+>packet 1176f98697fa53ffc 
+>packet 1e00000001cc18022 
+>packet 1e00000001d418024 
+>packet 149d394697839dffc 
+[300, 300, 4251.263081395349, 51175.0, 5.715968350000001, 0, 4252, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 4251.25363372093, 51176.16279069767, 5.715968350000001, 1, 4252, 0, 0, 10, 9, 2047, 0, 0]
+[300, 300, 8347.26308139535, 51175.0, 5.9256836, 2, 8348, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 8347.300145348838, 51175.0, 5.9256836, 3, 8348, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 12443.26308139535, 51175.0, 6.1353988500000005, 4, 12444, 0, 4, 14, 14, 2047, 0, 0]
+>packet 1176f94697fa53ffc 
+>packet 1e00000001dc18026 
+>packet 149d3b0697839dffc 
+>packet 1176fb0697fa53ffc 
+[400, 400, 12443.300145348838, 51175.0, 6.1353988500000005, 5, 12444, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 16539.263081395347, 51175.0, 6.240256475000001, 6, 16540, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 16539.300145348836, 51175.0, 6.240256475000001, 7, 16540, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3bc697839dffc 
+>packet 1176fbc697fa53ffc 
+>packet 149d3a8697839dffc 
+>packet 1176fa8697fa53ffc 
+[300, 300, 20635.263081395347, 51175.0, 6.240256475000001, 8, 20636, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 20635.300145348836, 51175.0, 6.240256475000001, 9, 20636, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 24731.263081395347, 51175.0, 6.240256475000001, 10, 24732, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 24731.300145348836, 51175.0, 6.240256475000001, 11, 24732, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3a4697839dffc 
+>packet 1176fa4697fa53ffc 
+>packet 149d3e0697839dffc 
+>packet 1176fe0697fa53ffc 
+[300, 300, 28827.263081395347, 51175.0, 6.240256475000001, 12, 28828, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 28827.300145348836, 51175.0, 6.240256475000001, 13, 28828, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 32923.26308139535, 51175.0, 6.240256475000001, 14, 32924, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 32923.30014534884, 51175.0, 6.240256475000001, 15, 32924, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3ec697839dffc 
+>packet 1176fec697fa53ffc 
+>packet 149d3f8697839dffc 
+>packet 1176ff8697fa53ffc 
+[300, 300, 37019.26308139535, 51175.0, 6.240256475000001, 16, 37020, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 37019.30014534884, 51175.0, 6.240256475000001, 17, 37020, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 41115.26308139535, 51175.0, 6.240256475000001, 18, 41116, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 41115.30014534884, 51175.0, 6.240256475000001, 19, 41116, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3f4697839dffc 
+>packet 1176ff4697fa53ffc 
+>packet 149d3d0697839dffc 
+>packet 1176fd0697fa53ffc 
+[300, 300, 45211.26308139535, 51175.0, 6.240256475000001, 20, 45212, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 45211.30014534884, 51175.0, 6.240256475000001, 21, 45212, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 49307.26308139535, 51175.0, 6.240256475000001, 22, 49308, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 49307.30014534884, 51175.0, 6.240256475000001, 23, 49308, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3dc697839dffc 
+>packet 1176fdc697fa53ffc 
+>packet 149d3c8697839dffc 
+>packet 1176fc8697fa53ffc 
+[300, 300, 53403.26308139535, 51175.0, 6.240256475000001, 24, 53404, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 53403.30014534884, 51175.0, 6.240256475000001, 25, 53404, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 57499.26308139535, 51175.0, 6.240256475000001, 26, 57500, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 57499.30014534884, 51175.0, 6.240256475000001, 27, 57500, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3c4697839dffc 
+>packet 1176fc4697fa53ffc 
+>packet 149d380697839dffc 
+>packet 1176f80697fa53ffc 
+[300, 300, 61595.26308139535, 51175.0, 6.240256475000001, 28, 61596, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 61595.30014534884, 51175.0, 6.240256475000001, 29, 61596, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 155.26308139534885, 51175.0, 6.240256475000001, 30, 156, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 155.30014534883722, 51175.0, 6.240256475000001, 31, 156, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d38c697839dffc 
+>packet 1176f8c697fa53ffc 
+>packet 149d398697839dffc 
+>packet 1176f98697fa53ffc 
+[300, 300, 4251.263081395349, 51175.0, 6.240256475000001, 32, 4252, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 4251.300145348837, 51175.0, 6.240256475000001, 33, 4252, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 8347.26308139535, 51175.0, 6.240256475000001, 34, 8348, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 8347.300145348838, 51175.0, 6.240256475000001, 35, 8348, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d394697839dffc 
+>packet 1176f94697fa53ffc 
+>packet 149d3b0697839dffc 
+>packet 1176fb0697fa53ffc 
+[300, 300, 12443.26308139535, 51175.0, 6.240256475000001, 36, 12444, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 12443.300145348838, 51175.0, 6.240256475000001, 37, 12444, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 16539.263081395347, 51175.0, 6.240256475000001, 38, 16540, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 16539.300145348836, 51175.0, 6.240256475000001, 39, 16540, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3bc697839dffc 
+>packet 1176fbc697fa53ffc 
+>packet 149d3a8697839dffc 
+>packet 1176fa8697fa53ffc 
+[300, 300, 20635.263081395347, 51175.0, 6.240256475000001, 40, 20636, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 20635.300145348836, 51175.0, 6.240256475000001, 41, 20636, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 24731.263081395347, 51175.0, 6.240256475000001, 42, 24732, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 24731.300145348836, 51175.0, 6.240256475000001, 43, 24732, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3a4697839dffc 
+>packet 1176fa4697fa53ffc 
+>packet 149d3e0697839dffc 
+>packet 1176fe0697fa53ffc 
+[300, 300, 28827.263081395347, 51175.0, 6.240256475000001, 44, 28828, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 28827.300145348836, 51175.0, 6.240256475000001, 45, 28828, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 32923.26308139535, 51175.0, 6.240256475000001, 46, 32924, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 32923.30014534884, 51175.0, 6.240256475000001, 47, 32924, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3ec697839dffc 
+>packet 1176fec697fa53ffc 
+>packet 149d3f8697839dffc 
+>packet 1176ff8697fa53ffc 
+[300, 300, 37019.26308139535, 51175.0, 6.240256475000001, 48, 37020, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 37019.30014534884, 51175.0, 6.240256475000001, 49, 37020, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 41115.26308139535, 51175.0, 6.240256475000001, 50, 41116, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 41115.30014534884, 51175.0, 6.240256475000001, 51, 41116, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3f4697839dffc 
+>packet 1176ff4697fa53ffc 
+>packet 149d3d0697839dffc 
+>packet 1176fd0697fa53ffc 
+[300, 300, 45211.26308139535, 51175.0, 6.240256475000001, 52, 45212, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 45211.30014534884, 51175.0, 6.240256475000001, 53, 45212, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 49307.26308139535, 51175.0, 6.240256475000001, 54, 49308, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 49307.30014534884, 51175.0, 6.240256475000001, 55, 49308, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3dc697839dffc 
+>packet 1176fdc697fa53ffc 
+>packet 149d3c8697839dffc 
+>packet 1176fc8697fa53ffc 
+[300, 300, 53403.26308139535, 51175.0, 6.240256475000001, 56, 53404, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 53403.30014534884, 51175.0, 6.240256475000001, 57, 53404, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 57499.26308139535, 51175.0, 6.240256475000001, 58, 57500, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 57499.30014534884, 51175.0, 6.240256475000001, 59, 57500, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3c4697839dffc 
+>packet 1176fc4697fa53ffc 
+>packet 149d380697839dffc 
+>packet 1176f80697fa53ffc 
+[300, 300, 61595.26308139535, 51175.0, 6.240256475000001, 60, 61596, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 61595.30014534884, 51175.0, 6.240256475000001, 61, 61596, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 155.26308139534885, 51175.0, 6.240256475000001, 62, 156, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 155.30014534883722, 51175.0, 6.240256475000001, 63, 156, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d38c697839dffc 
+>packet 1176f8c697fa53ffc 
+>packet 149d398697839dffc 
+>packet 1176f98697fa53ffc 
+[300, 300, 4251.263081395349, 51175.0, 6.240256475000001, 64, 4252, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 4251.300145348837, 51175.0, 6.240256475000001, 65, 4252, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 8347.26308139535, 51175.0, 6.240256475000001, 66, 8348, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 8347.300145348838, 51175.0, 6.240256475000001, 67, 8348, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d394697839dffc 
+>packet 1176f94697fa53ffc 
+>packet 149d3b0697839dffc 
+>packet 1176fb0697fa53ffc 
+[300, 300, 12443.26308139535, 51175.0, 6.240256475000001, 68, 12444, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 12443.300145348838, 51175.0, 6.240256475000001, 69, 12444, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 16539.263081395347, 51175.0, 6.240256475000001, 70, 16540, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 16539.300145348836, 51175.0, 6.240256475000001, 71, 16540, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3bc697839dffc 
+>packet 1176fbc697fa53ffc 
+>packet 149d3a8697839dffc 
+>packet 1176fa8697fa53ffc 
+[300, 300, 20635.263081395347, 51175.0, 6.240256475000001, 72, 20636, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 20635.300145348836, 51175.0, 6.240256475000001, 73, 20636, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 24731.263081395347, 51175.0, 6.240256475000001, 74, 24732, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 24731.300145348836, 51175.0, 6.240256475000001, 75, 24732, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3a4697839dffc 
+>packet 1176fa4697fa53ffc 
+>packet 149d3e0697839dffc 
+>packet 1176fe0697fa53ffc 
+[300, 300, 28827.263081395347, 51175.0, 6.240256475000001, 76, 28828, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 28827.300145348836, 51175.0, 6.240256475000001, 77, 28828, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 32923.26308139535, 51175.0, 6.240256475000001, 78, 32924, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 32923.30014534884, 51175.0, 6.240256475000001, 79, 32924, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3ec697839dffc 
+>packet 1176fec697fa53ffc 
+>packet 149d3f8697839dffc 
+>packet 1176ff8697fa53ffc 
+[300, 300, 37019.26308139535, 51175.0, 6.240256475000001, 80, 37020, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 37019.30014534884, 51175.0, 6.240256475000001, 81, 37020, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 41115.26308139535, 51175.0, 6.240256475000001, 82, 41116, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 41115.30014534884, 51175.0, 6.240256475000001, 83, 41116, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3f4697839dffc 
+>packet 1176ff4697fa53ffc 
+>packet 149d3d0697839dffc 
+>packet 1176fd0697fa53ffc 
+[300, 300, 45211.26308139535, 51175.0, 6.240256475000001, 84, 45212, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 45211.30014534884, 51175.0, 6.240256475000001, 85, 45212, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 49307.26308139535, 51175.0, 6.240256475000001, 86, 49308, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 49307.30014534884, 51175.0, 6.240256475000001, 87, 49308, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3dc697839dffc 
+>packet 1176fdc697fa53ffc 
+>packet 149d3c8697839dffc 
+>packet 1176fc8697fa53ffc 
+[300, 300, 53403.26308139535, 51175.0, 6.240256475000001, 88, 53404, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 53403.30014534884, 51175.0, 6.240256475000001, 89, 53404, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 57499.26308139535, 51175.0, 6.240256475000001, 90, 57500, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 57499.30014534884, 51175.0, 6.240256475000001, 91, 57500, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3c4697839dffc 
+>packet 1176fc4697fa53ffc 
+>packet 149d380697839dffc 
+>packet 1176f80697fa53ffc 
+[300, 300, 61595.26308139535, 51175.0, 6.240256475000001, 92, 61596, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 61595.30014534884, 51175.0, 6.240256475000001, 93, 61596, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 155.26308139534885, 51175.0, 6.240256475000001, 94, 156, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 155.30014534883722, 51175.0, 6.240256475000001, 95, 156, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d38c697839dffc 
+>packet 1176f8c697fa53ffc 
+>packet 149d398697839dffc 
+>packet 1176f98697fa53ffc 
+[300, 300, 4251.263081395349, 51175.0, 6.240256475000001, 96, 4252, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 4251.300145348837, 51175.0, 6.240256475000001, 97, 4252, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 8347.26308139535, 51175.0, 6.240256475000001, 98, 8348, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 8347.300145348838, 51175.0, 6.240256475000001, 99, 8348, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d394697839dffc 
+>packet 1176f94697fa53ffc 
+>packet 149d3b0697839dffc 
+>packet 1176fb0697fa53ffc 
+[300, 300, 12443.26308139535, 51175.0, 6.240256475000001, 100, 12444, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 12443.300145348838, 51175.0, 6.240256475000001, 101, 12444, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 16539.263081395347, 51175.0, 6.240256475000001, 102, 16540, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 16539.300145348836, 51175.0, 6.240256475000001, 103, 16540, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3bc697839dffc 
+>packet 1176fbc697fa53ffc 
+>packet 149d3a8697839dffc 
+>packet 1176fa8697fa53ffc 
+[300, 300, 20635.263081395347, 51175.0, 6.240256475000001, 104, 20636, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 20635.300145348836, 51175.0, 6.240256475000001, 105, 20636, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 24731.263081395347, 51175.0, 6.240256475000001, 106, 24732, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 24731.300145348836, 51175.0, 6.240256475000001, 107, 24732, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3a4697839dffc 
+>packet 1176fa4697fa53ffc 
+>packet 149d3e0697839dffc 
+>packet 1176fe0697fa53ffc 
+[300, 300, 28827.263081395347, 51175.0, 6.240256475000001, 108, 28828, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 28827.300145348836, 51175.0, 6.240256475000001, 109, 28828, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 32923.26308139535, 51175.0, 6.240256475000001, 110, 32924, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 32923.30014534884, 51175.0, 6.240256475000001, 111, 32924, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3ec697839dffc 
+>packet 1176fec697fa53ffc 
+>packet 149d3f8697839dffc 
+>packet 1176ff8697fa53ffc 
+[300, 300, 37019.26308139535, 51175.0, 6.240256475000001, 112, 37020, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 37019.30014534884, 51175.0, 6.240256475000001, 113, 37020, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 41115.26308139535, 51175.0, 6.240256475000001, 114, 41116, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 41115.30014534884, 51175.0, 6.240256475000001, 115, 41116, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3f4697839dffc 
+>packet 1176ff4697fa53ffc 
+>packet 149d3d0697839dffc 
+>packet 1176fd0697fa53ffc 
+[300, 300, 45211.26308139535, 51175.0, 6.240256475000001, 116, 45212, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 45211.30014534884, 51175.0, 6.240256475000001, 117, 45212, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 49307.26308139535, 51175.0, 6.240256475000001, 118, 49308, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 49307.30014534884, 51175.0, 6.240256475000001, 119, 49308, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3dc697839dffc 
+>packet 1176fdc697fa53ffc 
+>packet 149d3c8697839dffc 
+>packet 1176fc8697fa53ffc 
+[300, 300, 53403.26308139535, 51175.0, 6.240256475000001, 120, 53404, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 53403.30014534884, 51175.0, 6.240256475000001, 121, 53404, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 57499.26308139535, 51175.0, 6.240256475000001, 122, 57500, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 57499.30014534884, 51175.0, 6.240256475000001, 123, 57500, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3c4697839dffc 
+>packet 1176fc4697fa53ffc 
+>packet 149d380697839dffc 
+>packet 1176f80697fa53ffc 
+[300, 300, 61595.26308139535, 51175.0, 6.240256475000001, 124, 61596, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 61595.30014534884, 51175.0, 6.240256475000001, 125, 61596, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 155.26308139534885, 51175.0, 6.240256475000001, 126, 156, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 155.30014534883722, 51175.0, 6.240256475000001, 127, 156, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d38c697839dffc 
+>packet 1176f8c697fa53ffc 
+>packet 149d398697839dffc 
+>packet 1176f98697fa53ffc 
+[300, 300, 4251.263081395349, 51175.0, 6.240256475000001, 128, 4252, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 4251.300145348837, 51175.0, 6.240256475000001, 129, 4252, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 8347.26308139535, 51175.0, 6.240256475000001, 130, 8348, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 8347.300145348838, 51175.0, 6.240256475000001, 131, 8348, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d394697839dffc 
+>packet 1176f94697fa53ffc 
+>packet 149d3b0697839dffc 
+>packet 1176fb0697fa53ffc 
+[300, 300, 12443.26308139535, 51175.0, 6.240256475000001, 132, 12444, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 12443.300145348838, 51175.0, 6.240256475000001, 133, 12444, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 16539.263081395347, 51175.0, 6.240256475000001, 134, 16540, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 16539.300145348836, 51175.0, 6.240256475000001, 135, 16540, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3bc697839dffc 
+>packet 1176fbc697fa53ffc 
+>packet 149d3a8697839dffc 
+>packet 1176fa8697fa53ffc 
+[300, 300, 20635.263081395347, 51175.0, 6.240256475000001, 136, 20636, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 20635.300145348836, 51175.0, 6.240256475000001, 137, 20636, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 24731.263081395347, 51175.0, 6.240256475000001, 138, 24732, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 24731.300145348836, 51175.0, 6.240256475000001, 139, 24732, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3a4697839dffc 
+>packet 1176fa4697fa53ffc 
+>packet 149d3e0697839dffc 
+>packet 1176fe0697fa53ffc 
+[300, 300, 28827.263081395347, 51175.0, 6.240256475000001, 140, 28828, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 28827.300145348836, 51175.0, 6.240256475000001, 141, 28828, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 32923.26308139535, 51175.0, 6.240256475000001, 142, 32924, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 32923.30014534884, 51175.0, 6.240256475000001, 143, 32924, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3ec697839dffc 
+>packet 1176fec697fa53ffc 
+>packet 149d3f8697839dffc 
+>packet 1176ff8697fa53ffc 
+[300, 300, 37019.26308139535, 51175.0, 6.240256475000001, 144, 37020, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 37019.30014534884, 51175.0, 6.240256475000001, 145, 37020, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 41115.26308139535, 51175.0, 6.240256475000001, 146, 41116, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 41115.30014534884, 51175.0, 6.240256475000001, 147, 41116, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3f4697839dffc 
+>packet 1176ff4697fa53ffc 
+>packet 149d3d0697839dffc 
+>packet 1176fd0697fa53ffc 
+[300, 300, 45211.26308139535, 51175.0, 6.240256475000001, 148, 45212, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 45211.30014534884, 51175.0, 6.240256475000001, 149, 45212, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 49307.26308139535, 51175.0, 6.240256475000001, 150, 49308, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 49307.30014534884, 51175.0, 6.240256475000001, 151, 49308, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3dc697839dffc 
+>packet 1176fdc697fa53ffc 
+>packet 149d3c8697839dffc 
+>packet 1176fc8697fa53ffc 
+[300, 300, 53403.26308139535, 51175.0, 6.240256475000001, 152, 53404, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 53403.30014534884, 51175.0, 6.240256475000001, 153, 53404, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 57499.26308139535, 51175.0, 6.240256475000001, 154, 57500, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 57499.30014534884, 51175.0, 6.240256475000001, 155, 57500, 0, 0, 9, 9, 2047, 0, 0]
+>packet 149d3c4697839dffc 
+>packet 1176fc4697fa53ffc 
+>packet 149d380697839dffc 
+>packet 1176f80697fa53ffc 
+[300, 300, 61595.26308139535, 51175.0, 6.240256475000001, 156, 61596, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 61595.30014534884, 51175.0, 6.240256475000001, 157, 61596, 0, 0, 9, 9, 2047, 0, 0]
+[300, 300, 155.26308139534885, 51175.0, 6.240256475000001, 158, 156, 0, 4, 14, 14, 2047, 0, 0]
+[400, 400, 155.30014534883722, 51175.0, 6.240256475000001, 159, 156, 0, 0, 9, 9, 2047, 0, 0]
+Thread should stop
+Finished!
+[1.00000000e+00 1.00000000e+00 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11761628e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04 5.11750000e+04 5.11750000e+04
+ 5.11750000e+04 5.11750000e+04]
+Num of Masked pixels : 229372 (100.00)
+Num alphas: 32
+Num alphas pos timing: 32 (100.0)
+Short TOT: 0/160 (0.00)
+Second plot
+Third plot
+<matplotlib.collections.QuadMesh object at 0x0000020B89EDAF88>
+Telling thread to stop
