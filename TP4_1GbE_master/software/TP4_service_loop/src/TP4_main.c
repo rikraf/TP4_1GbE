@@ -14,11 +14,13 @@
 #include "xil_cache.h"
 #include "netif/xaxiemacif.h"
 #include "xiic_l.h"
+#include "xsysmon_hw.h"
 
 #define ENABLE_RESEND
 //#define PRINT_PKT_MSG
 #define UDP_CMD_PORT 5001
 #define UDP_SCI_PORT 5001
+#define UDP_HK_PORT 5002
 
 // Peripheral addresses
 #define CMD_OUT_ADDR     XPAR_TIMEPIX4_COMMAND_OUT_0_BASEADDR
@@ -41,7 +43,10 @@ void empty_fifo(void);
 void Write_GPIO1(u32 mask, u32 value);
 int check_wresponse(int cmd);
 static void send_ok(u16 ser_no);
-static void udp_packet_send(int len);
+static void udp_hk_packet_send(int len);
+void SendTemps(void);
+void SetIICMux(u16 val);
+
 
 //These timers are used for TCP
 extern volatile int TcpFastTmrFlag;
@@ -57,10 +62,8 @@ extern volatile int TcpSlowTmrFlag;
 #define MAX_SCI_BUF_BYTES 8*120
 #define MIN_UDP_PAYLOAD 24
 
+#define HK_INT 4
 #define TEMPSENSOR1 0x48
-#define TEMPSENSOR2 0x49
-#define TEMPSENSOR3 0x4A
-#define TEMPSENSOR4 0x4B
 
 #define DELAY_B4_FF_CLEAR 5000
 //Increment when packet received
@@ -84,6 +87,8 @@ char * payload_ptr;
 struct udp_pcb *cmd_pcb;
 //The udp protocol control block for sending science data
 struct udp_pcb *sci_pcb;
+//The udp protocol control block for sending housekeeping data
+struct udp_pcb *hk_pcb;
 
 //IPv4 addresses
 struct ip4_addr ipaddr, netmask, gw;
@@ -98,6 +103,7 @@ void recv_callback(void *arg, struct udp_pcb *tpcb, struct pbuf *p, struct ip4_a
 
 u8 udp_received = 0;
 u16 max_xmit_interval_timer = 0;
+u16 hk_interval_timer = 0;
 #define MAX_XMIT_INT 8
 
 u32 Status;
@@ -147,7 +153,8 @@ int main ()
 
 	  /* Set I2C MUX to point to FMC connector */
 	//i2c_control_valshould be a pointer, not a u8....
-	  XIic_Send(IIC_BASE_ADDRESS, 0x76, i2c_control_val, 1, XIIC_STOP);
+	//XIic_Send(IIC_BASE_ADDRESS, 0x76, i2c_control_val, 1, XIIC_STOP);
+	SetIICMux(1);
 
 	/* initialize IP addresses to be used */
 	IP4_ADDR(&ipaddr,  192, 168,   1, 10);
@@ -210,6 +217,13 @@ int main ()
 	sci_pcb = udp_new();
 	/* connect to remote address-  */
 	if ((err = udp_connect(sci_pcb, &host_ipaddr, UDP_SCI_PORT)) != ERR_OK) {
+		xil_printf("error on udp_connect: %x\n\r", err);
+	}
+
+	/* create a udp socket for the housekeeping data */
+	hk_pcb = udp_new();
+	/* connect to remote address-  */
+	if ((err = udp_connect(hk_pcb, &host_ipaddr, UDP_HK_PORT)) != ERR_OK) {
 		xil_printf("error on udp_connect: %x\n\r", err);
 	}
 
@@ -284,6 +298,7 @@ int main ()
 				TcpFastTmrFlag = 0;
 				elapsed_time++;
 				max_xmit_interval_timer++;
+				hk_interval_timer++;
 			}
 
 	if (udp_received == 1)
@@ -291,6 +306,11 @@ int main ()
 
 		udp_received = 0;
 		}
+	if (max_xmit_interval_timer >= HK_INT)
+	{
+		max_xmit_interval_timer= 0;
+		SendTemps();
+	}
 	if (science_enable)
 		{
 		len = (XLlFifo_RxGetLen(&ScienceFifo) & 0x7fffffff);
@@ -549,68 +569,27 @@ recv_callback(void *arg, struct udp_pcb *tpcb,
 	      	  read_resp_errors++;
 	      }
 	     break;
-	    case 0x20:        // Read i2c sensor 1
-	      bcnt = XIic_Send(IIC_BASE_ADDRESS, TEMPSENSOR1, iic_temp_cmd, 1, XIIC_STOP);
-	      xil_printf("Reading temperature 1\n");
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus!\n");
-	        break;
-	      }
-	      bcnt = XIic_Recv(IIC_BASE_ADDRESS, TEMPSENSOR1, Temp1, 2, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus 2!\n");
-	        break;
-	      }
-	      // Put ouptut into send_buf then send it
-	      xil_printf("Temp1: %x\n",*Temp1);
-	      sprintf(send_buf,"Temp1: %s\n", *Temp1);
-	      udp_packet_send(20);
-	      break;
-	    case 0x21:        // Read i2c sensor 2
-	      bcnt = XIic_Send(IIC_BASE_ADDRESS, TEMPSENSOR2, iic_temp_cmd, 1, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus!\n");
-	        break;
-	      }
-	      bcnt = XIic_Recv(IIC_BASE_ADDRESS, TEMPSENSOR2, Temp2, 2, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus 2!\n");
-	        break;
-	      }
-	      xil_printf("Temp2: %x\n",*Temp2);
-	      sprintf(send_buf,"Temp2: %x\n",*Temp2);
-	      udp_packet_send(20);
-	      break;
-	    case 0x22:        // Read i2c sensor 3
-	      bcnt = XIic_Send(IIC_BASE_ADDRESS, TEMPSENSOR3, iic_temp_cmd, 1, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus!\n");
-	        break;
-	      }
-	      bcnt = XIic_Recv(IIC_BASE_ADDRESS, TEMPSENSOR3, Temp3, 2, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus 2!\n");
-	        break;
-	      }
-	      xil_printf("Temp3: %x\n",*Temp3);
-	      sprintf(send_buf,"Temp3: %x\n",*Temp3);
-	      udp_packet_send(20);
-	      break;
-	    case 0x23:        // Read i2c sensor 4
-	      bcnt = XIic_Send(IIC_BASE_ADDRESS, TEMPSENSOR4, iic_temp_cmd, 1, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus!\n");
-	        break;
-	      }
-	      bcnt = XIic_Recv(IIC_BASE_ADDRESS, TEMPSENSOR4, Temp4, 2, XIIC_STOP);
-	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
-	        xil_printf("Error waiting for bus 2!\n");
-	        break;
-	      }
-	      xil_printf("Temp4: %x\n",*Temp4);
-	      sprintf(send_buf,"Temp4: %x\n",*Temp4);
-	      udp_packet_send(20);
-	      break;
+/*	    case 0x20:        // Read four temp sensors
+	    	u8 which_temp;
+	    	for (which_temp = 0; which_temp < 4; which_temp++)
+	    	{
+	    		bcnt = XIic_Send(IIC_BASE_ADDRESS, TEMPSENSOR1 + which_temp, iic_temp_cmd, 1, XIIC_STOP);
+	    		//xil_printf("Reading temperature 1\n");
+	    		if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
+	    			xil_printf("Error waiting for bus!\n");
+	    			break;
+	    			}
+	    		bcnt = XIic_Recv(IIC_BASE_ADDRESS, TEMPSENSOR1 + which_temp, send_buf + 2*which_temp, 2, XIIC_STOP);
+	    		//xil_printf("%d %d \n\r", send_buf[2*which_temp],send_buf[2*which_temp+1]);
+	    		//xil_printf("Temp%d %d \n\r", which_temp, ((send_buf[2*which_temp])<<4) + ((send_buf[2*which_temp+1])>>4));
+	    		if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
+	    			xil_printf("Error waiting for bus 2!\n");
+	    			break;
+	    		}
+	    	}
+	    	udp_hk_packet_send(20);
+	    	break;
+*/
 	    case 0x24:        // Read i2c MUX
 	      bcnt = XIic_Recv(IIC_BASE_ADDRESS, 0x76, i2c_mux_rd, 1, XIIC_STOP);
 	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
@@ -620,6 +599,9 @@ recv_callback(void *arg, struct udp_pcb *tpcb,
 	      xil_printf("MUX readback: %x\n",*i2c_mux_rd);
 	      break;
 	    case 0x25:        // Write i2c MUX
+	      SetIICMux(1);
+
+/*
 	      i2c_mux[0] = 1;
 	      if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
 	        xil_printf("Error waiting for bus!\n");
@@ -632,6 +614,7 @@ recv_callback(void *arg, struct udp_pcb *tpcb,
 	      }
 	      xil_printf("MUX write: %x\n",*i2c_mux);
 	      break;
+*/
 	    case 0x30:       // open shutter
 	      Xil_Out32(SHUTTER_ADDR, 1);
 	      xil_printf("Opening Shutter\n\r");
@@ -819,12 +802,46 @@ static void send_ok(u16 ser_no)
   if (err != ERR_OK) xil_printf("Error %d", err);
   pbuf_free(cmd_pbuf);
 }
-static void udp_packet_send(int len)
+static void udp_hk_packet_send(int len)
 {
 	  cmd_pbuf = pbuf_alloc(PBUF_TRANSPORT, len, PBUF_RAM);
 	  memcpy(cmd_pbuf->payload,send_buf,len);
-	  err_t err = udp_send(cmd_pcb, cmd_pbuf);
+	  err_t err = udp_send(hk_pcb, cmd_pbuf);
 	  if (err != ERR_OK) xil_printf("Error %d", err);
 	  pbuf_free(cmd_pbuf);
 
+}
+void SendTemps(void)
+{
+	u8 which_temp;
+	for (which_temp = 0; which_temp < 4; which_temp++)
+	{
+		XIic_Send(IIC_BASE_ADDRESS, TEMPSENSOR1 + which_temp, iic_temp_cmd, 1, XIIC_STOP);
+		//xil_printf("Reading temperature 1\n");
+		if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
+			xil_printf("Error waiting for bus!\n");
+			break;
+			}
+		XIic_Recv(IIC_BASE_ADDRESS, TEMPSENSOR1 + which_temp, send_buf + 2*which_temp, 2, XIIC_STOP);
+		//xil_printf("%d %d \n\r", send_buf[2*which_temp],send_buf[2*which_temp+1]);
+		//xil_printf("Temp%d %d \n\r", which_temp, ((send_buf[2*which_temp])<<4) + ((send_buf[2*which_temp+1])>>4));
+		if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
+			xil_printf("Error waiting for bus 2!\n");
+			break;
+		}
+	}
+	udp_hk_packet_send(20);
+}
+
+void SetIICMux(u16 val)
+{
+    i2c_mux[0] = val;
+    if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
+      xil_printf("Error waiting for bus!\n");
+    }
+    XIic_Send(IIC_BASE_ADDRESS, 0x76, i2c_mux, 1, XIIC_STOP);
+    if (XIic_WaitBusFree(IIC_BASE_ADDRESS) != XST_SUCCESS) {
+      xil_printf("Error waiting for bus 2!\n");
+    }
+    xil_printf("MUX write: %x\n",*i2c_mux);
 }
