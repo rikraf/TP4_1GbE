@@ -132,7 +132,7 @@ if __name__ == '__main__':
                                                             PRBS_ON=False,
                                                             PRBS_MODE=0x5,
                                                             HEARTBEAT_ENABLE=HEARTBEAT_ENABLE,
-                                                            SPEED_DIV_LOG2=0x1,
+                                                            SPEED_DIV_LOG2=0x2,
                                                             OP_MODE=OP_MODE,
                                                             TP_DIGITAL=True,
                                                             SHUTTER_TIME_ON=SHUTTER_TIME_ON,
