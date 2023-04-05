@@ -132,7 +132,7 @@ if __name__ == '__main__':
                                                             PRBS_ON=False,
                                                             PRBS_MODE=0x5,
                                                             HEARTBEAT_ENABLE=HEARTBEAT_ENABLE,
-                                                            SPEED_DIV_LOG2=0x2,
+                                                            SPEED_DIV_LOG2=0x1,
                                                             OP_MODE=OP_MODE,
                                                             TP_DIGITAL=True,
                                                             SHUTTER_TIME_ON=SHUTTER_TIME_ON,
@@ -359,6 +359,8 @@ if __name__ == '__main__':
 #    api.Shutter_open(service=tpx4Service)
 #    vcu128.enable_polling(0x4A01)
     print("Reset Science FIFO")
+    vcu128.ResetSciFIFO()
+    time.sleep(0.5)
     vcu128.ResetSciFIFO()
     #inp = input("Continue?")
     print("Enable Science Packets")
