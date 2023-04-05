@@ -664,10 +664,12 @@ def start_up_links(top=True, channels=0x01, bot_channels=0x10, high_BW_en=1, ena
     configure_links(top=top,  channels=channels, bot_channels=bot_channels, reverse_bits=1, speed_div_log2=speed_div_log2)
     reset_gwt_digital(top=top, channels=channels, bot_channels=bot_channels)
     enable_GWT(top=top, channels=channels, bot_channels=bot_channels, high_BW_en=high_BW_en, start_up_en=0x0, enable_cc_pll=enable_cc_pll)
-    enable_GWT(top=top, channels=channels, bot_channels=bot_channels, high_BW_en=high_BW_en, start_up_en=channels,enable_cc_pll=enable_cc_pll)
+    if top: temp = channels
+    else: temp = bot_channels
+    enable_GWT(top=top, channels=channels, bot_channels=bot_channels, high_BW_en=high_BW_en, start_up_en = temp,enable_cc_pll=enable_cc_pll)
     reset_gwt_digital(top=top, channels=channels, bot_channels=bot_channels)
-    reset_gwt_PLL_analog(top=top, channels=channels)
-    reset_gwt_DLL_analog(top=top, channels=channels)
+    reset_gwt_PLL_analog(top=top, channels=channels, bot_channels=bot_channels)
+    reset_gwt_DLL_analog(top=top, channels=channels, bot_channels=bot_channels)
 
     print("#############################################")
     if top:
